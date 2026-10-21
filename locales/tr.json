@@ -1,0 +1,98 @@
+{
+    "title": "Yiyecek",
+    "unit": {
+        "g": "g",
+        "ml": "ml",
+        "portion": "1 porsiyon"
+    },
+    "item": {
+        "amount": "Kalan: %s / %s",
+        "expires": "Son kullanma: %s",
+        "non_perishable": "Bozulmaz",
+        "spoiled": "Bozulmuş",
+        "spoiled_label": "%s (Bozuk)"
+    },
+    "keys": {
+        "accept": "Yiyecek teklifi: gönder / kabul et",
+        "decline": "Yiyecek teklifi: vazgeç / reddet"
+    },
+    "target": {
+        "inspect": "İncele",
+        "pickup": "Yerden al"
+    },
+    "notify": {
+        "finished": "Bitirdin.",
+        "put_away": "Kalanını sakladın.",
+        "moved": "Yiyecek elinden çıktı, tüketim sona erdi.",
+        "interrupted": "Tüketim yarıda kesildi.",
+        "spoiled_warning": "Bu yiyecek bozulmuş, tadı hiç iyi değil...",
+        "spoiled_in_inventory": "%s bozuldu.",
+        "offer_sent": "Teklif gönderildi, cevap bekleniyor.",
+        "offer_declined": "Teklifin reddedildi.",
+        "offer_expired": "Teklife cevap verilmedi.",
+        "offer_player_left": "Karşı taraf ayrıldı, teklif iptal oldu.",
+        "given": "Yiyeceği verdin.",
+        "received": "Yiyeceği aldın.",
+        "dropped": "Yere bıraktın.",
+        "picked_up": "Yerden aldın."
+    },
+    "error": {
+        "invalid": "Bu yiyecek kullanılamıyor.",
+        "cooldown": "Biraz bekle.",
+        "busy": "Bu yiyecek şu an başka bir işlemde.",
+        "empty": "Yiyecek bitmiş.",
+        "spoiled_blocked": "Bu yiyecek bozulmuş, yenmez.",
+        "already_eating": "Zaten bir şey yiyorsun.",
+        "in_vehicle": "Araçtayken bunu yapamazsın.",
+        "no_session": "Tüketim sona erdi.",
+        "too_fast": "Biraz yavaş.",
+        "moved": "Yiyecek elinden çıktı.",
+        "no_space": "Envanterde yer yok.",
+        "no_players": "Yakında kimse yok.",
+        "invalid_target": "Geçersiz kişi.",
+        "too_far": "Çok uzaktasın.",
+        "pending": "Zaten bekleyen bir teklifin var.",
+        "target_busy": "Bu kişinin bekleyen bir teklifi var.",
+        "changed": "Yiyecek değişmiş, aktarım iptal edildi.",
+        "disabled": "Bu özellik kapalı.",
+        "drop_limit": "Yerde çok fazla yiyecek var.",
+        "drop_player_limit": "Yere daha fazla yiyecek bırakamazsın.",
+        "drop_gone": "Yiyecek artık orada değil."
+    },
+    "ui": {
+        "bites_left": "%s ısırık kaldı",
+        "sips_left": "%s yudum kaldı",
+        "put_away": "Kaldır",
+        "cancel": "Vazgeç",
+        "send": "Ver",
+        "accept": "Kabul",
+        "decline": "Reddet",
+        "transfer_title": "Kime vereceksin?",
+        "player": "Kişi #%s",
+        "meters": "%s m",
+        "offer_title": "Yiyecek teklifi",
+        "offer_from": "%s sana bunu veriyor",
+        "offer_from_anon": "Yanındaki kişi (#%s) sana bunu veriyor",
+        "expires_in": "%s içinde bozulur",
+        "expired": "Bozulmuş",
+        "non_perishable": "Bozulmaz",
+        "days": "%sg",
+        "hours": "%ssa",
+        "minutes": "%sdk",
+        "inspect_title": "Yerdeki yiyecek",
+        "category": {
+            "basic_drink": "Temel içecek",
+            "fresh_food": "Taze yemek",
+            "packaged_food": "Paketli gıda",
+            "fresh_drink": "Taze içecek",
+            "special_food": "Özel yemek"
+        },
+        "bite": "Isır",
+        "sip": "İç",
+        "biting": "Isırıyor...",
+        "sipping": "İçiyor...",
+        "give_short": "Ver",
+        "drop_short": "Bırak",
+        "next": "Sıradaki"
+    }
+}

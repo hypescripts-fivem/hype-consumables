@@ -1,0 +1,98 @@
+{
+    "title": "Food",
+    "unit": {
+        "g": "g",
+        "ml": "ml",
+        "portion": "1 portion"
+    },
+    "item": {
+        "amount": "Remaining: %s / %s",
+        "expires": "Best before: %s",
+        "non_perishable": "Does not spoil",
+        "spoiled": "Spoiled",
+        "spoiled_label": "%s (Spoiled)"
+    },
+    "keys": {
+        "accept": "Food offer: send / accept",
+        "decline": "Food offer: cancel / decline"
+    },
+    "target": {
+        "inspect": "Inspect",
+        "pickup": "Pick up"
+    },
+    "notify": {
+        "finished": "You finished it.",
+        "put_away": "You put the rest away.",
+        "moved": "The food left your hands, consumption ended.",
+        "interrupted": "Consumption was interrupted.",
+        "spoiled_warning": "This food is spoiled, it tastes awful...",
+        "spoiled_in_inventory": "%s has spoiled.",
+        "offer_sent": "Offer sent, waiting for an answer.",
+        "offer_declined": "Your offer was declined.",
+        "offer_expired": "Your offer was not answered.",
+        "offer_player_left": "The other player left, offer cancelled.",
+        "given": "You handed over the food.",
+        "received": "You received the food.",
+        "dropped": "You put it on the ground.",
+        "picked_up": "You picked it up."
+    },
+    "error": {
+        "invalid": "This food can't be used.",
+        "cooldown": "Wait a moment.",
+        "busy": "This food is part of another action right now.",
+        "empty": "It's all gone.",
+        "spoiled_blocked": "This food is spoiled and can't be eaten.",
+        "already_eating": "You are already eating something.",
+        "in_vehicle": "You can't do that in a vehicle.",
+        "no_session": "Consumption has ended.",
+        "too_fast": "Slow down.",
+        "moved": "The food left your hands.",
+        "no_space": "Not enough inventory space.",
+        "no_players": "Nobody is nearby.",
+        "invalid_target": "Invalid player.",
+        "too_far": "You are too far away.",
+        "pending": "You already have a pending offer.",
+        "target_busy": "That player already has a pending offer.",
+        "changed": "The food changed, transfer cancelled.",
+        "disabled": "This feature is disabled.",
+        "drop_limit": "There is too much food on the ground.",
+        "drop_player_limit": "You can't leave more food on the ground.",
+        "drop_gone": "The food is no longer there."
+    },
+    "ui": {
+        "bites_left": "%s bites left",
+        "sips_left": "%s sips left",
+        "put_away": "Put away",
+        "cancel": "Cancel",
+        "send": "Give",
+        "accept": "Accept",
+        "decline": "Decline",
+        "transfer_title": "Who gets it?",
+        "player": "Person #%s",
+        "meters": "%s m",
+        "offer_title": "Food offer",
+        "offer_from": "%s is offering you this",
+        "offer_from_anon": "The person next to you (#%s) is offering you this",
+        "expires_in": "Spoils in %s",
+        "expired": "Spoiled",
+        "non_perishable": "Does not spoil",
+        "days": "%sd",
+        "hours": "%sh",
+        "minutes": "%smin",
+        "inspect_title": "Food on the ground",
+        "category": {
+            "basic_drink": "Basic drink",
+            "fresh_food": "Fresh food",
+            "packaged_food": "Packaged food",
+            "fresh_drink": "Fresh drink",
+            "special_food": "Special food"
+        },
+        "bite": "Bite",
+        "sip": "Sip",
+        "biting": "Eating...",
+        "sipping": "Drinking...",
+        "give_short": "Give",
+        "drop_short": "Drop",
+        "next": "Next"
+    }
+}
