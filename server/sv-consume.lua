@@ -13,6 +13,12 @@ local Config <const> = require "config.config"
 ---@type table<number, ConsumeSession>
 local sessions = {}
 
+function CountEatingPlayers()
+    local count = 0
+    for _ in pairs(sessions) do count += 1 end
+    return count
+end
+
 --- Ends a player's consume session.
 ---@param source number The player's server id.
 ---@param reason string? Reason sent to the client (nil = the client already knows).

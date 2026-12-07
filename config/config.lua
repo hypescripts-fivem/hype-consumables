@@ -74,6 +74,14 @@ return {
         fallbackProp = 'prop_cs_burger_01',
     },
 
+    -- In game admin panel (/consumablesadmin): edit foods (bites, amounts, nutrition, spoilage, animation,
+    -- prop), add new foods, change categories and the rules below without a restart. Changes are saved in the
+    -- `hype_consumables_settings` table and override config/foods.lua and this file until they are reset.
+    Admin = {
+        command = 'consumablesadmin',
+        group = 'group.admin',    -- ACE group that may open the panel (add_principal identifier.xxx group.admin)
+    },
+
     RateLimit = {
         callbacks = 250,          -- ms, minimum time between two critical requests of the same player
     },

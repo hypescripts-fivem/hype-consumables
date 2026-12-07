@@ -1,5 +1,6 @@
 import { useFoodStore, type ConsumePayload, type FoodSummary, type OfferPayload, type TransferPayload } from '../store';
 import { FetchNUI, isNative } from './index';
+import { useAdminStore } from '../admin/store';
 
 interface NuiMessage {
     action: string;
@@ -9,6 +10,7 @@ interface NuiMessage {
 /** Lua -> NUI messages (same names as the SendNUIMessage calls in client/*.lua) */
 export function messageEvent() {
     const store = useFoodStore();
+    const admin = useAdminStore();
 
     const handlers: Record<string, (payload: any) => void> = {
         'nui/consume:show': (payload: ConsumePayload) => store.ShowConsume(payload),
@@ -20,6 +22,8 @@ export function messageEvent() {
         'nui/offer:show': (payload: OfferPayload) => store.ShowOffer(payload),
         'nui/offer:hide': () => store.HideOffer(),
         'nui/inspect': (payload: { food: FoodSummary }) => store.ShowInspect(payload.food),
+        'nui/admin:open': () => admin.show(),
+        'nui/admin:close': () => (admin.open = false),
     };
 
     window.addEventListener('message', ({ data }: MessageEvent<NuiMessage>) => {
@@ -66,6 +70,8 @@ const previewFood = (amount: number, overrides: Partial<FoodSummary> = {}): Food
 });
 
 function startPreview() {
+    if (new URLSearchParams(window.location.search).has('admin')) return useAdminStore().show();
+
     useFoodStore().ShowConsume({ food: previewFood(120), biting: false });
     console.info('Preview: E bite, H give / next, Y/N send / cancel, O offer, I inspect, S spoiled, W water');
 }
@@ -73,6 +79,7 @@ function startPreview() {
 /** E bite, H give / next, Y/N send / cancel, O incoming offer, I inspect, S spoiled, W water */
 function browserPreview(code: string) {
     const store = useFoodStore();
+    if (useAdminStore().open) return;
     const food = store.consume.food ?? previewFood(200);
 
     switch (code) {

@@ -7,8 +7,11 @@ import FoodConsumption from './components/FoodConsumption.vue';
 import FoodTransferModal from './components/FoodTransferModal.vue';
 import FoodOffer from './components/FoodOffer.vue';
 import FoodItemCard from './components/FoodItemCard.vue';
+import AdminPanel from './admin/AdminPanel.vue';
+import { useAdminStore } from './admin/store';
 
 const store = useFoodStore();
+const admin = useAdminStore();
 
 onMounted(() => {
     messageEvent();
@@ -36,4 +39,6 @@ onMounted(() => {
             <FoodConsumption v-if="store.consume.visible" />
         </Transition>
     </div>
+
+    <AdminPanel v-if="admin.open" />
 </template>

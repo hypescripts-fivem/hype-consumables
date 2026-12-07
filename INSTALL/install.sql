@@ -10,3 +10,11 @@ CREATE TABLE IF NOT EXISTS `hype_consumables_drops` (
     `created_at` INT NOT NULL,
     PRIMARY KEY (`id`)
 );
+
+
+-- Admin panel (/consumablesadmin) overrides. Created automatically on start as well.
+CREATE TABLE IF NOT EXISTS `hype_consumables_settings` (
+    `key` VARCHAR(32) NOT NULL,
+    `value` LONGTEXT NOT NULL,
+    PRIMARY KEY (`key`)
+);

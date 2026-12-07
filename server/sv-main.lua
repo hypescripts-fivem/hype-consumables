@@ -22,7 +22,15 @@ local function onMove(payload)
     return true
 end
 
-CreateThread(function()
+local handlers <const> = {
+    create = PrepareFood,
+    move = onMove,
+    use = function(source, slot)
+        TriggerClientEvent("hype-consumables:client:useFood", source, slot)
+    end,
+}
+
+function RefreshFoodItems()
     local names = GetFoodNames()
     local missing = {}
 
@@ -34,13 +42,15 @@ CreateThread(function()
         print(("^3[hype-consumables] These foods are not registered in %s (see INSTALL): %s^0"):format(Modules.Server.Inventory.Name, table.concat(missing, ", ")))
     end
 
-    Modules.Server.Inventory.RegisterItems(names, {
-        create = PrepareFood,
-        move = onMove,
-        use = function(source, slot)
-            TriggerClientEvent("hype-consumables:client:useFood", source, slot)
-        end,
-    })
+    Modules.Server.Inventory.RegisterItems(names, handlers)
+
+    return names
+end
+
+CreateThread(function()
+    LoadConsumableSettings()
+
+    local names = RefreshFoodItems()
 
     InitDrops()
 

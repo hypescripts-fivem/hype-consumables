@@ -16,6 +16,10 @@ local Drops <const> = Config.Drops
 local drops = {}
 local total = 0
 
+function GetFoodDropCount()
+    return total
+end
+
 --- Returns the lightweight record sent to clients.
 ---@param drop FoodDrop
 ---@return table record

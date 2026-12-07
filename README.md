@@ -12,7 +12,7 @@ and the item id live in the item metadata. Every calculation runs on the server;
 ![FiveM](https://img.shields.io/badge/FiveM-cerulean-f40552?style=flat-square)
 ![Lua](https://img.shields.io/badge/Lua-5.4-2c2d72?style=flat-square&logo=lua)
 ![Frameworks](https://img.shields.io/badge/ESX%20·%20QB%20·%20QBX%20·%20Standalone-auto%20detected-3b82f6?style=flat-square)
-![Version](https://img.shields.io/badge/version-1.0.0-22c55e?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.1.0-22c55e?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-eab308?style=flat-square)
 
 [Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Configuration](#configuration) · [Controls](#controls) · [Developers](#developers)

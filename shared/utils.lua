@@ -51,10 +51,15 @@ end
 ---@field prop { model: string, bone: integer, pos: vector3, rot: vector3 }?
 ---@field dropProp string?
 
----@type table<string, FoodDef>
-local foods = {}
+local function toVec3(value)
+    if type(value) == "vector3" then return value end
+    if type(value) == "table" then
+        return vec3(tonumber(value.x or value[1]) or 0.0, tonumber(value.y or value[2]) or 0.0, tonumber(value.z or value[3]) or 0.0)
+    end
+    return vec3(0.0, 0.0, 0.0)
+end
 
-for name, def in pairs(Foods) do
+local function resolveFood(name, def)
     local category = Config.Categories[def.category] or {}
     local single = not def.defaultWeight
     local total = single and 1 or math.max(1, math.floor(def.defaultWeight))
@@ -78,7 +83,14 @@ for name, def in pairs(Foods) do
         animation = { dict = animation.dict, clip = animation.clip, flag = animation.flag or 49 }
     end
 
-    foods[name] = {
+    local prop = def.prop
+    if prop and prop.model then
+        prop = { model = prop.model, bone = tonumber(prop.bone) or 18905, pos = toVec3(prop.pos), rot = toVec3(prop.rot) }
+    else
+        prop = nil
+    end
+
+    return {
         name = name,
         label = def.label or name,
         category = def.category or "special_food",
@@ -97,10 +109,26 @@ for name, def in pairs(Foods) do
         spoiledItem = spoiledItem or false,
         emptyItem = def.emptyItem,
         animation = animation,
-        prop = def.prop,
-        dropProp = def.dropProp or (def.prop and def.prop.model),
+        prop = prop,
+        dropProp = def.dropProp or (prop and prop.model),
     }
 end
+
+local rawFoods = Foods
+local foods = {}
+
+function SetFoodDefinitions(raw)
+    rawFoods = raw
+    local resolved = {}
+    for name, def in pairs(raw) do resolved[name] = resolveFood(name, def) end
+    foods = resolved
+end
+
+function GetRawFoods()
+    return rawFoods
+end
+
+SetFoodDefinitions(Foods)
 
 --- Returns the resolved definition of a food item.
 ---@param name string? The item name.
