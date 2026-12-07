@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="tebex/thumbnail-1920x1080.png" alt="hype-consumables" width="100%">
+<img src=".github/assets/thumbnail-1920x1080.png" alt="hype-consumables" width="100%">
 
 # hype-consumables
 
@@ -15,7 +15,7 @@ and the item id live in the item metadata. Every calculation runs on the server;
 ![Version](https://img.shields.io/badge/version-1.1.0-22c55e?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-eab308?style=flat-square)
 
-[Features](#features) · [Screenshots](#screenshots) · [Installation](#installation) · [Configuration](#configuration) · [Controls](#controls) · [Developers](#developers)
+[Features](#features) · [Installation](#installation) · [Configuration](#configuration) · [Controls](#controls) · [Developers](#developers)
 
 </div>
 
@@ -41,52 +41,6 @@ This project is free and will stay that way. If it saved you some time and you'd
 | **Rich item info** | Remaining amount, expiry date and a *(Spoiled)* suffix in the inventory; on ox_inventory the weight and durability bar follow the remaining amount. |
 | **Secure** | Bite sequence numbers, rate limits, item locks during offers and no client supplied metadata. |
 | **Optimized** | Ground props are only spawned near players and spoilage is stored as a timestamp. |
-
-## Screenshots
-
-<table>
-  <tr>
-    <td width="50%"><img src="tebex/screenshots/01-consume.png" alt="Eating"></td>
-    <td width="50%"><img src="tebex/screenshots/03-transfer.png" alt="Give to a player"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Eating bite by bite</sub></td>
-    <td align="center"><sub>Picking who gets it</sub></td>
-  </tr>
-  <tr>
-    <td><img src="tebex/screenshots/04-offer.png" alt="Food offer"></td>
-    <td><img src="tebex/screenshots/05-inspect.png" alt="Food on the ground"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Incoming food offer</sub></td>
-    <td align="center"><sub>Inspecting food on the ground</sub></td>
-  </tr>
-</table>
-
-<details>
-<summary><b>More screenshots</b></summary>
-<br>
-
-<table>
-  <tr>
-    <td width="50%"><img src="tebex/screenshots/02-biting.png" alt="Taking a bite"></td>
-    <td width="50%"><img src="tebex/screenshots/06-water.png" alt="Water"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Taking a bite</sub></td>
-    <td align="center"><sub>Water never spoils</sub></td>
-  </tr>
-  <tr>
-    <td><img src="tebex/screenshots/07-coffee.png" alt="Coffee"></td>
-    <td><img src="tebex/screenshots/08-spoiled.png" alt="Spoiled food"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Fresh drink, spoils soon</sub></td>
-    <td align="center"><sub>Spoiled food</sub></td>
-  </tr>
-</table>
-
-</details>
 
 ## Requirements
 
