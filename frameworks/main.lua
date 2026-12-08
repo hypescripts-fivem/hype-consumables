@@ -3,7 +3,6 @@ local Config <const> = require "config.config"
 Framework = {
     Name = nil,
     Server = {},
-    Client = {},
 }
 
 local resources <const> = {

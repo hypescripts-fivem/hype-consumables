@@ -1,22 +1,11 @@
----@param overrides table? Admin panel settings from the server.
-local function applyOverrides(overrides)
-    if type(overrides) ~= "table" then return end
-    ApplySettings(overrides)
-    ReloadNeedEffects()
-end
+RegisterNetEvent("hype-consumables:client:settings", function(overrides)
+    if type(overrides) == "table" then ApplySettings(overrides) end
+end)
 
----@param overrides table?
-local function onSettingsChanged(overrides)
-    if GetInvokingResource() then return end
-    applyOverrides(overrides)
-end
-
-local function loadOverrides()
-    applyOverrides(lib.callback.await("hype-consumables:server:settings", false))
-end
-
-RegisterNetEvent("hype-consumables:client:settings", onSettingsChanged)
-CreateThread(loadOverrides)
+CreateThread(function()
+    local overrides = lib.callback.await("hype-consumables:server:settings", false)
+    if type(overrides) == "table" then ApplySettings(overrides) end
+end)
 
 local adminOpen = false
 

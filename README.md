@@ -12,7 +12,7 @@ and the item id live in the item metadata. Every calculation runs on the server;
 ![FiveM](https://img.shields.io/badge/FiveM-cerulean-f40552?style=flat-square)
 ![Lua](https://img.shields.io/badge/Lua-5.4-2c2d72?style=flat-square&logo=lua)
 ![Frameworks](https://img.shields.io/badge/ESX%20·%20QB%20·%20QBX%20·%20Standalone-auto%20detected-3b82f6?style=flat-square)
-![Version](https://img.shields.io/badge/version-1.2.0-22c55e?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.1.0-22c55e?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-eab308?style=flat-square)
 
 [Features](#features) · [Installation](#installation) · [Configuration](#configuration) · [Controls](#controls) · [Developers](#developers)
@@ -35,7 +35,6 @@ This project is free and will stay that way. If it saved you some time and you'd
 | **Put away & continue** | Stop at any time. The rest stays in the inventory and using the item again continues where you left off. |
 | **Give to players** | Offer food to a nearby player; once accepted it is moved atomically on the server. |
 | **Food on the ground** | Dropped food stays in the world as a prop, can be inspected and picked up, and survives server restarts. |
-| **Hunger & thirst effects** | Low hunger / thirst makes the player dizzy: camera shake, colour filter, screen effect, drunk walk and falls, in a mild and a severe stage. Event driven (no polling), editable and switchable in the admin panel. |
 | **Real time spoilage** | Food spoils by category in real time (fresh 48 h, packaged 72 h, fresh drinks 24 h, water never). |
 | **13 ready items** | Burger, sandwich, hot dog, taco, fries, donut, chips, Ego Bar, water, Sprunk, eCola, coffee and grape juice, with animations, props and inventory images. |
 | **Easy to extend** | New food is a single entry in `config/foods.lua`, no code required. |
@@ -172,7 +171,6 @@ Everything lives in [`config/config.lua`](config/config.lua) and [`config/foods.
 | `Spoilage` | Check interval, whether spoiled food can be eaten, its penalties and an optional spoiled item |
 | `Transfer` | Give distance, offer timeout, cooldown and whether character names are shown |
 | `Drops` | Food on the ground: persistence, world / player limits, lifetime, render and interact distance |
-| `Needs` | Hunger / thirst effects: on / off, per need on / off, mild and severe stage thresholds and their effects |
 | `RateLimit` | Minimum time between two critical requests of the same player |
 
 <details>
@@ -230,9 +228,6 @@ All exports are called through `exports["hype-consumables"]`.
 | `dropFood(slot)` | client | Put the food in a slot on the ground |
 | `GetFoodInfo(source, slot)` | server | Summary of the food in a player's slot: remaining amount, expiry, ... |
 | `IsFood(itemName)` | server | Whether an item is handled by this resource |
-
-Hunger / thirst effects follow `qbx_core:client:onSetMetaData` (qbx), `QBCore:Player:SetPlayerData` (qb) and `esx_status:onTick` (esx).
-On standalone servers (or with a custom status script) send the values yourself: `TriggerEvent("hype-consumables:client:needs-changed", hunger, thirst)` (0-100, client side).
 
 When another resource adds a food item (shops, crafting, jobs), its metadata is created automatically: right away through the `createItem` hook on ox_inventory,
 on first use or when the player joins on qb style inventories.

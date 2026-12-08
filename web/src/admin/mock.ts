@@ -37,13 +37,6 @@ function settings(): SettingsMap {
             spoilage: { checkInterval: 300, allowConsume: false, nutritionMultiplier: 0.25, healthLossPerBite: 4, spoiledItem: false, labelSuffix: true },
             transfer: { distance: 3, timeout: 20, cooldown: 3, showNames: false },
             drops: { maxTotal: 150, maxPerPlayer: 5, lifetime: 3600, removeSpoiled: false },
-            needs: { enabled: true },
-            hunger: { enabled: true },
-            hungerMild: { below: 20, screen: '', timecycle: 'spectator5', timecycleStrength: 0.3, walk: 'move_m@drunk@slightlydrunk', shake: 'DRUNK_SHAKE', shakeAmplitude: 0.3, fallMin: 0, fallMax: 0 },
-            hungerSevere: { below: 8, screen: 'DrugsDrivingIn', timecycle: 'spectator5', timecycleStrength: 0.6, walk: 'move_m@drunk@moderatedrunk', shake: 'DRUNK_SHAKE', shakeAmplitude: 0.9, fallMin: 90, fallMax: 180 },
-            thirst: { enabled: true },
-            thirstMild: { below: 20, screen: '', timecycle: 'drug_wobbly', timecycleStrength: 0.25, walk: 'move_m@drunk@slightlydrunk', shake: 'DRUNK_SHAKE', shakeAmplitude: 0.4, fallMin: 0, fallMax: 0 },
-            thirstSevere: { below: 8, screen: 'DrugsDrivingIn', timecycle: 'drug_wobbly', timecycleStrength: 0.55, walk: 'move_m@drunk@verydrunk', shake: 'DRUNK_SHAKE', shakeAmplitude: 1.2, fallMin: 60, fallMax: 120 },
         },
     };
 }
