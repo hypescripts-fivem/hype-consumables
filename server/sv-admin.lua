@@ -3,6 +3,7 @@ local Config <const> = require "config.config"
 local Admin <const> = Config.Admin
 local ACE <const> = ("command.%s"):format(Admin.command)
 local NAME_PATTERN <const> = "^[%w_%-]+$"
+local EFFECT_PATTERN <const> = "^[%w_%-@%.]+$"
 local MAX_SPOIL_TIME <const> = 365 * 24 * 60 * 60
 
 local overrides = {}
@@ -181,20 +182,26 @@ local function validateGeneral(value)
     if type(value) ~= "table" then return nil, "general" end
 
     local clean = {}
+    local defaults = GetDefaultSettings("general")
 
     for group, rules in pairs(GeneralRules) do
+        -- Groups / fields added in a later version are missing from older saves: those fall back to the config
         local values = value[group]
+        if values == nil then values = defaults[group] end
         if type(values) ~= "table" then return nil, group end
 
         clean[group] = {}
 
         for field, rule in pairs(rules.fields) do
             local entry, result = values[field], nil
+            if entry == nil then entry = defaults[group][field] end
 
             if rule[1] == "boolean" then
                 if type(entry) == "boolean" then result = entry end
             elseif rule[1] == "item" then
                 if entry == false or isName(entry) then result = entry end
+            elseif rule[1] == "text" then
+                if entry == "" or (type(entry) == "string" and #entry <= 64 and entry:find(EFFECT_PATTERN)) then result = entry end
             else
                 result = number(entry, rule[2], rule[3], rule[4])
             end
