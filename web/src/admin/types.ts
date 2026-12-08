@@ -35,11 +35,32 @@ export interface Category {
     unit: 'g' | 'ml';
 }
 
+export interface NeedStage {
+    below: number;
+    screen: string;
+    timecycle: string;
+    timecycleStrength: number;
+    walk: string;
+    shake: string;
+    shakeAmplitude: number;
+    fallMin: number;
+    fallMax: number;
+}
+
+export type NeedKey = 'hunger' | 'thirst';
+
 export interface GeneralSettings {
     consume: { biteTime: number; biteOnStart: boolean; minBiteRatio: number; allowInVehicle: boolean; allowSprint: boolean; cancelOnRagdoll: boolean };
     spoilage: { checkInterval: number; allowConsume: boolean; nutritionMultiplier: number; healthLossPerBite: number; spoiledItem: string | false; labelSuffix: boolean };
     transfer: { distance: number; timeout: number; cooldown: number; showNames: boolean };
     drops: { maxTotal: number; maxPerPlayer: number; lifetime: number; removeSpoiled: boolean };
+    needs: { enabled: boolean };
+    hunger: { enabled: boolean };
+    hungerMild: NeedStage;
+    hungerSevere: NeedStage;
+    thirst: { enabled: boolean };
+    thirstMild: NeedStage;
+    thirstSevere: NeedStage;
 }
 
 export interface SettingsMap {

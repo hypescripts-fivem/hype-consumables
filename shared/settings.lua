@@ -44,7 +44,42 @@ GeneralRules = {
             removeSpoiled = { "boolean" },
         },
     },
+    needs = {
+        table = "Needs",
+        fields = { enabled = { "boolean" } },
+    },
 }
+
+-- Fields of one low hunger / thirst stage ("text" = an effect name, "" allowed)
+local NEED_STAGE_FIELDS <const> = {
+    below = { "number", 0, 100 },
+    screen = { "text" },
+    timecycle = { "text" },
+    timecycleStrength = { "number", 0, 1 },
+    walk = { "text" },
+    shake = { "text" },
+    shakeAmplitude = { "number", 0, 5 },
+    fallMin = { "number", 0, 3600, true },
+    fallMax = { "number", 0, 3600, true },
+}
+
+for _, need in ipairs({ "hunger", "thirst" }) do
+    GeneralRules[need] = { table = { "Needs", need }, fields = { enabled = { "boolean" } } }
+    for _, stage in ipairs({ "mild", "severe" }) do
+        GeneralRules[need .. stage:sub(1, 1):upper() .. stage:sub(2)] = { table = { "Needs", need, stage }, fields = NEED_STAGE_FIELDS }
+    end
+end
+
+--- Resolves the config table a GeneralRules group writes to (a Config key or a path of keys).
+---@param path string|string[]
+---@return table
+local function ruleTable(path)
+    if type(path) == "string" then return Config[path] end
+
+    local target = Config
+    for _, key in ipairs(path) do target = target[key] end
+    return target
+end
 
 function PlainCopy(value)
     local kind = type(value)
@@ -59,7 +94,7 @@ end
 local function currentGeneral()
     local general = {}
     for group, rules in pairs(GeneralRules) do
-        local source = Config[rules.table]
+        local source = ruleTable(rules.table)
         general[group] = {}
         for field in pairs(rules.fields) do general[group][field] = source[field] end
     end
@@ -90,7 +125,7 @@ function ApplySettings(settings)
     local general = settings.general or defaults.general
 
     for group, rules in pairs(GeneralRules) do
-        local target = Config[rules.table]
+        local target = ruleTable(rules.table)
         local values = general[group] or defaults.general[group]
         for field in pairs(rules.fields) do
             local value = values[field]

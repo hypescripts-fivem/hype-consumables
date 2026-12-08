@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { Handshake, Hourglass, MapPin, Utensils } from '@lucide/vue';
+import { Handshake, HeartPulse, Hourglass, MapPin, Utensils } from '@lucide/vue';
 import { useFoodStore } from '../../store';
 import { useAdminStore } from '../store';
 import { NAME_PATTERN } from '../food';
@@ -8,12 +8,19 @@ import PlainSection from '../ui/PlainSection.vue';
 import NumField from '../ui/NumField.vue';
 import TextField from '../ui/TextField.vue';
 import ToggleRow from '../ui/ToggleRow.vue';
+import EffectField from '../ui/EffectField.vue';
+import type { NeedKey, NeedStage } from '../types';
 
 const admin = useAdminStore();
 const food = useFoodStore();
 const t = (key: string, ...args: (string | number)[]) => food.t(key, ...args);
 
 const general = computed(() => admin.drafts.general!);
+
+const needs: NeedKey[] = ['hunger', 'thirst'];
+const stages = ['Mild', 'Severe'] as const;
+
+const stageOf = (need: NeedKey, stage: (typeof stages)[number]): NeedStage => general.value[`${need}${stage}`];
 
 const spoiledItem = computed({
     get: () => (typeof general.value.spoilage.spoiledItem === 'string' ? general.value.spoilage.spoiledItem : undefined),
@@ -78,6 +85,36 @@ const spoiledItem = computed({
             </div>
             <ToggleRow v-model="general.drops.removeSpoiled" :label="t('admin.general.remove_spoiled')" />
             <p class="text-[11px] text-text-faint">{{ t('admin.general.restart_note') }}</p>
+        </PlainSection>
+
+        <PlainSection :title="t('admin.general.needs')" :description="t('admin.general.needs_desc')" :icon="HeartPulse">
+            <ToggleRow v-model="general.needs.enabled" :label="t('admin.general.needs_enabled')" :hint="t('admin.general.needs_enabled_hint')" />
+
+            <template v-if="general.needs.enabled">
+                <div v-for="need in needs" :key="need" class="flex flex-col gap-4 rounded-lg border border-border p-4">
+                    <ToggleRow v-model="general[need].enabled" :label="t(`admin.general.needs_${need}`)" :hint="t('admin.general.needs_need_enabled')" />
+
+                    <template v-if="general[need].enabled">
+                        <div v-for="stage in stages" :key="stage" class="flex flex-col gap-3">
+                            <p class="text-xs font-semibold text-text-muted">{{ t(`admin.general.needs_${stage.toLowerCase()}`) }}</p>
+                            <div class="grid grid-cols-4 gap-3">
+                                <NumField v-model="stageOf(need, stage).below" :label="t('admin.general.needs_below')" :min="0" :max="100" :hint="t('admin.general.needs_below_hint')" />
+                                <EffectField v-model="stageOf(need, stage).screen" kind="screen" :label="t('admin.general.needs_screen')" />
+                                <EffectField v-model="stageOf(need, stage).timecycle" kind="timecycle" :label="t('admin.general.needs_timecycle')" />
+                                <NumField v-model="stageOf(need, stage).timecycleStrength" :label="t('admin.general.needs_strength')" :min="0" :max="1" :step="0.05" />
+                                <EffectField v-model="stageOf(need, stage).walk" kind="walk" :label="t('admin.general.needs_walk')" />
+                                <EffectField v-model="stageOf(need, stage).shake" kind="shake" :label="t('admin.general.needs_shake')" />
+                                <NumField v-model="stageOf(need, stage).shakeAmplitude" :label="t('admin.general.needs_amplitude')" :min="0" :max="5" :step="0.1" :hint="t('admin.general.needs_amplitude_hint')" />
+                                <div class="grid grid-cols-2 gap-2">
+                                    <NumField v-model="stageOf(need, stage).fallMin" :label="t('admin.general.needs_fall_min')" :suffix="t('admin.common.seconds_short')" :min="0" :max="3600" :hint="t('admin.general.needs_fall_hint')" />
+                                    <NumField v-model="stageOf(need, stage).fallMax" :label="t('admin.general.needs_fall_max')" :suffix="t('admin.common.seconds_short')" :min="0" :max="3600" />
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+            <p class="text-[11px] text-text-faint">{{ t('admin.general.needs_note') }}</p>
         </PlainSection>
     </div>
 </template>
